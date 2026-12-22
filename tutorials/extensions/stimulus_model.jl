@@ -8,12 +8,12 @@ SNN.@load_units
 # (subtype of `PoissonStimulusParameter`) and its `stimulate!` method are enough: the existing
 # `PoissonStimulus` container and its `Stimulus` constructor are reused.
 @eval SNN.SNNModels begin
-    @snn_kw struct PoissonRefractory{VFT = Vector{Float32}} <: PoissonStimulusParameter
+    @snn_kw struct PoissonRefractory{TFT = Vector{Float64}} <: PoissonStimulusParameter
         rate::Float32 = 10Hz
         ΔT::Float32 = 2ms                       # absolute refractory period
         μ::Float32 = 1.0f0                      # increment per spike
         N::Int = 100                            # size of the target population
-        last_spike::VFT = fill(-Inf32, N)
+        last_spike::TFT = fill(-Inf, N)         # a time, kept in Float64: Float32 rounds to 0.25 ms at 2100 s
         active::VBT = [true]
     end
 
